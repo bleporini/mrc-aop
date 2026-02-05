@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "replicas": [
+    {
+      "count": 2,
+      "constraints": {
+        "rack": "prod.0"
+      }
+    },
+    {
+      "count": 2,
+      "constraints": {
+        "rack": "dr.0"
+      }
+    }
+  ],
+  "observers": [
+    {
+      "count": 1,
+      "constraints": {
+        "rack": "prod.1"
+      }
+    },
+    {
+      "count": 1,
+      "constraints": {
+        "rack": "dr.1"
+      }
+    }
+  ],
+  "observerPromotionPolicy":"under-min-isr"
+}

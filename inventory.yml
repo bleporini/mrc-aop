@@ -1,0 +1,47 @@
+# Ansible inventory for Confluent Platform
+
+all:
+  children:
+    kafka_broker:
+      hosts:
+        broker-0:
+          kafka_broker_custom_properties:
+            broker.rack: prod.0
+        broker-1:
+          kafka_broker_custom_properties:
+            broker.rack: prod.0
+        broker-2:
+          kafka_broker_custom_properties:
+            broker.rack: prod.1
+        broker-3:
+          kafka_broker_custom_properties:
+            broker.rack: dr.0
+        broker-4:
+          kafka_broker_custom_properties:
+            broker.rack: dr.0
+        broker-5:
+          kafka_broker_custom_properties:
+            broker.rack: dr.1
+
+    kafka_controller:
+      hosts:
+        kraft-0:
+          kafka_broker_custom_properties:
+            broker.rack: prod.0
+        kraft-1:
+          kafka_broker_custom_properties:
+            broker.rack: prod.1
+        kraft-2:
+          kafka_broker_custom_properties:
+            broker.rack: tb0.5
+
+    control_center_next_gen:
+      hosts:
+        c3:
+
+  vars:
+    ansible_user: ec2-user
+    ansible_become: true
+    ansible_connection: ssh
+    ansible_ssh_private_key_file: /home/ec2-user/.ssh/id_rsa
+    ansible_ssh_common_args: '-o StrictHostKeyChecking=no'

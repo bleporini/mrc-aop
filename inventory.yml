@@ -30,7 +30,7 @@ all:
             broker.rack: prod.0
         kraft-1:
           kafka_broker_custom_properties:
-            broker.rack: prod.1
+            broker.rack: dr.0
         kraft-2:
           kafka_broker_custom_properties:
             broker.rack: tb0.5
